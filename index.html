@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZamproLab — Embedded Lua IDE for ESP32</title>
+<meta name="description" content="ZamproLab is an experimental open source embedded web IDE for Lua on ESP32.">
+<meta name="theme-color" content="#385479">
+<meta property="og:title" content="ZamproLab — Embedded Lua IDE for ESP32">
+<meta property="og:description" content="An experimental open source embedded web IDE for Lua on ESP32.">
+<meta property="og:image" content="https://zampro79.github.io/ZamproLab/assets/banner.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#overview" data-it="Vai al contenuto">Skip to content</a><header class="header"><div class="wrap header-inner">
+<a href="#top" class="brand"><img src="assets/logo.png" alt=""><span>ZamproLab</span></a><details class="navigation" open><summary data-it="Menu">Menu</summary><nav aria-label="Main navigation" data-it-aria-label="Navigazione principale"><a href="#overview" data-it="Panoramica">Overview</a><a href="#features" data-it="Funzioni">Features</a><a href="#lab" data-it="LAB">LAB</a><a href="#hardware" data-it="Hardware">Hardware</a><a href="#start" data-it="Per iniziare">Getting Started</a><a href="#opensource" data-it="Open Source">Open Source</a></nav></details><div class="controls">
+<button id="language" type="button" aria-label="Change language to Italian">EN / IT</button><button id="theme" type="button" aria-label="Switch to dark theme">◐</button><a class="github" href="https://github.com/zampro79/ZamproLab">GitHub</a>
+</div>
+</div></header><main id="top"><section class="hero"><div class="wrap hero-grid">
+<div>
+<h1>ZamproLab</h1>
+<p class="hero-subtitle" data-it="Ambiente di sviluppo Lua integrato per ESP32">Embedded Lua IDE for ESP32</p>
+<p class="lead" data-it="Una web IDE embedded che gira direttamente su ESP32, con script Lua, gestione del filesystem e API hardware.">An embedded web IDE running directly on your ESP32, with Lua scripting, filesystem management and hardware APIs.</p>
+<div class="actions">
+<a class="button primary" href="https://github.com/zampro79/ZamproLab" data-it="Repository GitHub">View on GitHub</a><a class="button secondary" href="#start" data-it="Per iniziare">Getting Started</a>
+</div>
+</div>
+<div class="hero-art"><img src="assets/banner.png" alt="ZamproLab official banner" data-it-alt="Banner ufficiale ZamproLab"></div>
+</div></section><section id="overview" class="section"><div class="wrap">
+<h2 data-it="Panoramica del progetto">Project overview</h2>
+<div class="split">
+<p class="intro" data-it="ZamproLab integra un ambiente di sviluppo accessibile dal browser nel firmware ESP32. Connettiti al dispositivo per modificare Lua, gestire file ed esplorare l’hardware dalla LAB.">ZamproLab brings a browser-based development environment into ESP32 firmware. Connect to the device to edit Lua, manage files and explore hardware from the LAB.</p>
+<div class="note">
+<strong data-it="Due momenti distinti">Two distinct steps</strong><p data-it="Prima compila e installa il firmware con ESP-IDF e i suoi strumenti. Poi usa la LAB nel browser per lavorare con Lua sul dispositivo.">First build and install the firmware with ESP-IDF and its tools. Then use the browser-based LAB to work with Lua on the device.</p>
+</div>
+</div>
+</div></section><section id="features" class="section"><div class="wrap">
+<h2 data-it="Funzionalità">Features</h2>
+<p data-it="La LAB offre strumenti per modificare, gestire ed eseguire programmi Lua sul dispositivo." class="section-intro">The LAB provides tools for editing, managing and running Lua programs on the device.</p>
+<div class="features">
+<article class="feature"><h3>Lua Editor</h3>
+<p data-it="Modifica e salva programmi Lua nel browser.">Edit and save Lua programs in your browser.</p></article><article class="feature"><h3>Program Manager</h3>
+<p data-it="Esegui un programma salvato alla volta; richiedi uno STOP cooperativo.">Run one saved program at a time; request cooperative STOP.</p></article><article class="feature"><h3>File Manager &amp; UserFS</h3>
+<p data-it="Gestisci file e cartelle nella memoria del dispositivo.">Manage files and folders in device storage.</p></article><article class="feature"><h3>Library Manager</h3>
+<p data-it="Importa librerie e carica moduli Lua puri da UserFS.">Import libraries and load pure Lua modules from UserFS.</p></article><article class="feature"><h3>Autorun</h3>
+<p data-it="Esegui in sequenza gli script UserFS idonei all’avvio.">Run eligible UserFS scripts in sequence at boot.</p></article><article class="feature"><h3>GPIO &amp; I²C</h3>
+<p data-it="Sperimenta con le API GPIO digitali e I²C nelle configurazioni supportate.">Experiment with digital GPIO and I²C APIs on supported configurations.</p></article><article class="feature"><h3>Samples</h3>
+<p data-it="Esplora gli esempi inclusi; copiali in UserFS prima di eseguirli.">Explore included examples; copy them to UserFS before running.</p></article><article class="feature"><h3>AP / STA</h3>
+<p data-it="Connettiti tramite access point, rete locale o entrambi.">Connect through an access point, a local network, or both.</p></article>
+</div>
+</div></section><section id="lab" class="section"><div class="wrap">
+<h2 data-it="L’interfaccia LAB">The LAB interface</h2>
+<div class="lab-layout">
+<div>
+<p class="intro" data-it="La LAB riunisce editor, controlli di esecuzione, terminale ed esplorazione dei file. Apri un file Lua salvato, eseguilo e osserva il risultato.">The LAB brings the editor, execution controls, terminal and file explorer together. Open a saved Lua file, run it and follow its output.</p>
+<p data-it="I Sample si trovano nella WebFS in sola lettura: copia un esempio in UserFS prima di eseguirlo.">Samples live in read-only WebFS: copy an example to UserFS before running it.</p>
+<a class="text-link" href="https://github.com/zampro79/ZamproLab/blob/main/docs/web-ui.md"><span data-it="Leggi la documentazione della LAB">Read the LAB documentation</span></a>
+</div>
+<div class="lab-gallery">
+<figure class="lab-figure lab-main"><a href="assets/screenshots/lab-light.png" aria-label="Open image at original size: LAB: read-only sample, execution controls and terminal" data-it-aria-label="Apri immagine a dimensione originale: LAB: Sample in sola lettura, controlli di esecuzione e terminale"><img src="assets/screenshots/lab-light.png" alt="LAB in light mode: Sample editor and execution controls" width="1440" height="836" loading="lazy" data-it-alt="LAB in tema chiaro: editor Sample e controlli di esecuzione"></a><figcaption data-it="LAB: Sample in sola lettura, controlli di esecuzione e terminale">LAB: read-only sample, execution controls and terminal</figcaption></figure><figure class="lab-figure"><a href="assets/screenshots/lab-dark.png" aria-label="Open image at original size: LAB in dark mode with a public Sample" data-it-aria-label="Apri immagine a dimensione originale: LAB in modalità scura con un Sample pubblico"><img src="assets/screenshots/lab-dark.png" alt="LAB in dark mode with a public Sample" width="1440" height="836" loading="lazy" data-it-alt="LAB in modalità scura con un Sample pubblico"></a><figcaption data-it="LAB in modalità scura con un Sample pubblico">LAB in dark mode with a public Sample</figcaption></figure><figure class="lab-figure"><a href="assets/screenshots/library-manager.png" aria-label="Open image at original size: Library Manager: no installed libraries" data-it-aria-label="Apri immagine a dimensione originale: Library Manager: nessuna libreria installata"><img src="assets/screenshots/library-manager.png" alt="Library Manager with no installed libraries" width="1440" height="836" loading="lazy" data-it-alt="Library Manager senza librerie installate"></a><figcaption data-it="Library Manager: nessuna libreria installata">Library Manager: no installed libraries</figcaption></figure><figure class="lab-figure"><a href="assets/screenshots/lab-mobile.png" aria-label="Open image at original size: LAB in a 390 px mobile viewport" data-it-aria-label="Apri immagine a dimensione originale: LAB in un viewport mobile da 390 px"><img src="assets/screenshots/lab-mobile.png" alt="LAB in a 390 px mobile viewport" width="390" height="540" loading="lazy" data-it-alt="LAB in un viewport mobile da 390 px"></a><figcaption data-it="LAB in un viewport mobile da 390 px">LAB in a 390 px mobile viewport</figcaption></figure>
+</div>
+</div>
+</div></section><section id="hardware" class="section"><div class="wrap">
+<h2 data-it="Configurazioni hardware">Hardware configurations</h2>
+<p class="section-intro" data-it="La validazione riguarda le schede e configurazioni provate; una compilazione riuscita non equivale a un test hardware.">Validation is specific to the tested boards and configurations; a successful build is not a hardware test.</p>
+<div class="boards">
+<article><span class="badge" data-it="TEST HARDWARE">HARDWARE TESTED</span><h3>ESP32 Classic</h3>
+<p>4 MiB Flash</p>
+<strong>49,152 bytes</strong><small data-it="Limite allocazione Lua">Lua allocation limit</small></article><article><span class="badge neutral" data-it="BUILD VERIFICATA">BUILD VERIFIED</span><h3>ESP32-S3 Generic</h3>
+<p>4 MiB Flash</p>
+<strong>49,152 bytes</strong><small data-it="Limite allocazione Lua">Lua allocation limit</small></article><article><span class="badge" data-it="TEST HARDWARE">HARDWARE TESTED</span><h3>ESP32-S3 N16R8</h3>
+<p>16 MiB Flash · 8 MiB Octal PSRAM</p>
+<strong>262,144 bytes</strong><small data-it="Limite Lua con profilo PSRAM esplicito">Lua limit with explicit PSRAM profile</small></article>
+</div>
+<p class="footnote" data-it="Le periferiche GPIO e I²C esterne non sono state validate fisicamente su S3. Il layout delle partizioni condiviso usa i primi 4 MiB.">External GPIO and I²C peripherals have not been physically validated on the S3. The shared partition layout uses the first 4 MiB.</p>
+<a class="text-link" href="https://github.com/zampro79/ZamproLab/blob/main/docs/hardware.md"><span data-it="Consulta la matrice hardware">View the hardware matrix</span></a>
+</div></section><section class="example section"><div class="wrap split">
+<div>
+<h2 data-it="Esempio Lua">Lua example</h2>
+<p class="intro" data-it="Questo esempio è incluso nel progetto. Copia il Sample in UserFS, aprilo nella LAB ed eseguilo sul tuo ESP32.">This example is included in the project. Copy the sample to UserFS, open it in the LAB, and run it on your ESP32.</p>
+</div>
+<div class="code">
+<div class="code-top">
+<span>01_hello.lua</span><button id="copy" type="button" data-it="Copia">Copy</button>
+</div>
+<pre><code id="sample">local nome = "ZamproLab"
+print("Hello from " .. nome .. "!")</code></pre>
+</div>
+</div></section><section id="start" class="section"><div class="wrap">
+<h2 data-it="Per iniziare">Getting started</h2>
+<p class="section-intro" data-it="La prima installazione richiede un ambiente di sviluppo e una scheda compatibile. Segui le istruzioni ufficiali per il tuo profilo.">The first installation requires a development environment and a compatible board. Follow the official instructions for your exact profile.</p>
+<ol class="steps">
+<li data-it="Clona ZamproLab">Clone ZamproLab</li>
+<li data-it="Installa ESP-IDF">Install ESP-IDF</li>
+<li data-it="Prepara Lua">Prepare Lua</li>
+<li data-it="Scegli un profilo hardware">Select a hardware profile</li>
+<li data-it="Compila il firmware">Build the firmware</li>
+<li data-it="Genera WebFS">Generate WebFS</li>
+<li data-it="Segui le istruzioni di installazione">Follow installation instructions</li>
+<li data-it="Apri la LAB">Open the LAB</li>
+</ol>
+<div class="warning"><p data-it="La prima installazione e gli aggiornamenti seguono procedure diverse. Esegui un backup e preserva UserFS e NVS; la generazione di un’immagine UserFS vuota non implica che debba sovrascrivere i dati esistenti.">First installation and updates follow different procedures. Back up data and preserve UserFS and NVS; generating an empty UserFS image does not mean it should be written over existing data.</p></div>
+<div class="actions">
+<a class="button primary" href="https://github.com/zampro79/ZamproLab#requirements-and-build"><span data-it="Leggi la guida ufficiale">Read the official guide</span></a><a class="button secondary" href="https://github.com/zampro79/ZamproLab/blob/main/docs/storage.md"><span data-it="Installazione e memoria">Installation &amp; storage</span></a>
+</div>
+</div></section><section id="status" class="section"><div class="wrap">
+<h2 data-it="Stato del progetto">Project status</h2>
+<div class="status-grid">
+<p data-it="ZamproLab è distribuito solo come codice sorgente. Il supporto hardware è limitato ai profili e ai test documentati; i limiti di allocazione Lua dipendono dal profilo. STOP è cooperativo e potrebbe non interrompere immediatamente ogni chiamata nativa.">ZamproLab is distributed as source only. Hardware support is limited to the documented profiles and tests; Lua allocation limits depend on the profile. STOP is cooperative and may not interrupt every native call immediately.</p>
+<p data-it="Usa solo reti locali fidate: HTTP non ha autenticazione né TLS e Lua non è una sandbox completa. La riproducibilità binaria esatta delle build non è garantita.">Use only on trusted local networks: HTTP has no authentication or TLS, and Lua is not a complete sandbox. Builds are not guaranteed to be bit-for-bit reproducible.</p>
+</div>
+</div></section><section id="opensource" class="section"><div class="wrap">
+<h2 data-it="Codice sorgente e licenze">Source code and licensing</h2>
+<p class="intro" data-it="Il materiale originale di ZamproLab è disponibile con licenza MIT. I componenti di terze parti conservano le rispettive licenze e note.">Original ZamproLab material is available under the MIT license. Third-party components retain their own licenses and notices.</p>
+<div class="resource-links">
+<a class="" href="https://github.com/zampro79/ZamproLab">GitHub</a><a class="" href="https://github.com/zampro79/ZamproLab/blob/main/README.md">README</a><a class="" href="https://github.com/zampro79/ZamproLab/tree/main/docs" data-it="Documentazione">Documentation</a><a class="" href="https://github.com/zampro79/ZamproLab/issues">Issues</a><a class="" href="https://github.com/zampro79/ZamproLab/blob/main/LICENSE" data-it="Licenza MIT">MIT License</a><a class="" href="https://github.com/zampro79/ZamproLab/blob/main/THIRD_PARTY_NOTICES.md" data-it="Note sulle terze parti">Third-party notices</a>
+</div>
+</div></section></main><footer><div class="wrap footer-inner">
+<div class="brand">
+<img src="assets/logo.png" alt=""><span>ZamproLab</span>
+</div>
+<p data-it="Progetto open source sperimentale per ESP32.">Experimental open source project for ESP32.</p>
+<div>
+<a href="https://github.com/zampro79/ZamproLab">GitHub</a><a href="https://github.com/zampro79/ZamproLab/tree/main/docs" data-it="Documentazione">Documentation</a><a href="https://github.com/zampro79/ZamproLab/blob/main/LICENSE" data-it="Licenza">License</a>
+</div>
+</div></footer>
+</body>
+</html>
